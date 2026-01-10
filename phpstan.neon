@@ -1,0 +1,20 @@
+parameters:
+    level: 10
+
+    paths:
+        - src
+        - tests/unit
+
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    reportAlwaysTrueInLastCondition: true
+    reportPossiblyNonexistentConstantArrayOffset: true
+    reportPossiblyNonexistentGeneralArrayOffset: false
+
+    ignoreErrors:
+        # PHPUnit assertion methods are designed to be called dynamically via $this->
+        - identifier: staticMethod.dynamicCall
+          path: tests/unit/*
+
+        # PHPUnit assertions like assertInstanceOf are expected to pass when testing proper types
+        - identifier: method.alreadyNarrowedType
+          path: tests/unit/*

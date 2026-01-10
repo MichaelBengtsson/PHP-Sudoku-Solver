@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<ruleset name="Sudoku Solver Coding Standard">
+    <description>Custom coding standard for Sudoku Solver based on PSR-12 with project-specific adjustments</description>
+
+    <!-- Paths to check -->
+    <file>src</file>
+    <file>tests</file>
+
+    <!-- Show progress -->
+    <arg value="p"/>
+
+    <!-- Show sniff codes in all reports -->
+    <arg value="s"/>
+
+    <!-- Use colors in output -->
+    <arg name="colors"/>
+
+    <!-- Use PSR-12 as base but with significant customizations for project style -->
+    <rule ref="PSR12">
+        <!-- Allow tabs for indentation (project convention) -->
+        <exclude name="Generic.WhiteSpace.DisallowTabIndent"/>
+
+        <!-- Allow spaces inside parentheses (project convention) -->
+        <exclude name="PSR12.Functions.FunctionCallArgumentSpacing.SpaceBeforeClose"/>
+        <exclude name="PSR2.Methods.FunctionCallSignature.SpaceAfterOpenBracket"/>
+        <exclude name="PSR2.Methods.FunctionCallSignature.SpaceBeforeCloseBracket"/>
+        <exclude name="Squiz.Functions.FunctionDeclarationArgumentSpacing.SpaceBeforeClose"/>
+        <exclude name="Squiz.Functions.FunctionDeclarationArgumentSpacing.SpacingAfterOpen"/>
+
+        <!-- Allow opening brace on same line (project convention) -->
+        <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine"/>
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine"/>
+
+        <!-- Allow declare statement spacing (project convention) -->
+        <exclude name="PSR12.Files.DeclareStatement.SpaceFoundAfterDirective"/>
+        <exclude name="PSR12.Files.DeclareStatement.SpaceFoundBeforeDirective"/>
+
+        <!-- Allow Windows line endings -->
+        <exclude name="Generic.Files.LineEndings"/>
+
+        <!-- Allow flexible header block spacing -->
+        <exclude name="PSR12.Files.FileHeader.SpacingAfterBlock"/>
+    </rule>
+
+    <!-- Exclude vendor directory -->
+    <exclude-pattern>vendor/*</exclude-pattern>
+</ruleset>

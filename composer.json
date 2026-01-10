@@ -1,5 +1,48 @@
 {
-    "require-dev": {
-        "phpunit/phpunit": "8"
+  "version": "1.0.0",
+  "name": "michael/sudoku-solver",
+  "description": "A Sudoku puzzle solver implemented in PHP.",
+  "require": {
+    "php": ">=8.4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12.5",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-strict-rules": "*",
+    "phpstan/extension-installer": "*",
+    "dave-liddament/phpstan-php-language-extensions": "*",
+    "squizlabs/php_codesniffer": "*",
+    "phpstan/phpstan-phpunit": "^2.0",
+    "phpbench/phpbench": "^1.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Sudoku\\": "src"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Sudoku\\Tests\\Unit\\": "tests/Unit",
+      "Sudoku\\Tests\\Benchmark\\": "tests/Benchmark"
+    }
+  },
+  "scripts": {
+    "lint": "@php ./vendor/bin/phpcs --standard=PSR12 src tests/Unit tests/Benchmark",
+    "lint:fix": "@php ./vendor/bin/phpcbf --standard=PSR12 src tests/Unit tests/Benchmark",
+    "test": "@php ./vendor/bin/phpunit --configuration phpunit.xml",
+    "test:coverage": "@php -d xdebug.mode=coverage ./vendor/bin/phpunit --configuration phpunit.xml --coverage-html coverage",
+    "analyse": "@php ./vendor/bin/phpstan analyse -c phpstan.neon src tests/Unit tests/Benchmark",
+    "benchmark": "@php ./vendor/bin/phpbench run --config=phpbench.json --report=aggregate",
+    "check": [
+      "@lint",
+      "@test",
+      "@test:coverage",
+      "@analyse"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    }
+  }
 }
