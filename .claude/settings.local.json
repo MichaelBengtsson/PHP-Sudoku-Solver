@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./vendor/bin/phpunit:*)",
+      "Bash(./vendor/bin/phpstan analyse:*)",
+      "Bash(composer require:*)",
+      "Bash(composer config:*)",
+      "Bash(composer install:*)",
+      "Bash(./vendor/bin/phpcs:*)",
+      "Bash(./vendor/bin/phpcbf:*)",
+      "Bash(composer analyse:*)",
+      "Bash(composer lint:*)",
+      "Bash(composer lint:fix:*)",
+      "Bash(composer test:coverage:*)",
+      "Bash(composer test:*)"
+    ]
+  }
+}
