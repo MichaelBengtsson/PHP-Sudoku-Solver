@@ -1,2 +1,5 @@
-
+.phpunit.cache
 vendor/
+claudetest/
+.phpunit.result.cache
+coverage/
